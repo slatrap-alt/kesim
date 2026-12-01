@@ -300,15 +300,17 @@
   </style>
 
 <style id="acanlar-stage-update-notice">
-    .stage-update-notice{display:flex;align-items:flex-start;gap:14px;margin:0 0 18px;padding:18px 20px;border:1px solid #cbdced;border-radius:17px;background:linear-gradient(115deg,#edf5fc 0%,#fff 75%);box-shadow:0 10px 26px rgba(35,74,110,.09);animation:stageNoticeIn .35s ease both}
+    .stage-update-notice{display:flex;align-items:flex-start;gap:15px;margin:0 0 20px;padding:20px 21px;border:1px solid #e5b95f;border-left:6px solid #e69a27;border-radius:18px;background:radial-gradient(circle at 95% 0%,#fff0c9 0,transparent 36%),linear-gradient(112deg,#fff7e6 0%,#fff 48%,#f0f7ff 100%);box-shadow:0 13px 30px rgba(177,119,31,.18),0 3px 10px rgba(35,74,110,.08);position:relative;overflow:hidden;animation:stageNoticeIn .4s ease both}
+    .stage-update-notice:after{content:"";position:absolute;right:-34px;bottom:-62px;width:145px;height:145px;border:18px solid #f3d58d55;border-radius:50%;pointer-events:none}
     .stage-update-notice[hidden]{display:none}
-    .stage-notice-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#dceaf7;color:#315e91;font-size:20px}
-    .stage-notice-copy{min-width:0;flex:1}
-    .stage-notice-kicker{font-size:9px;font-weight:850;letter-spacing:1.35px;color:#6383a3;margin:1px 0 5px}
-    .stage-notice-copy strong{display:block;color:#203d59;font-size:15px;line-height:1.45}
-    .stage-notice-copy p{margin:4px 0 0;color:#62778d;font-size:12px;line-height:1.65}
-    .stage-notice-close{width:29px;height:29px;flex:0 0 29px;border:0;border-radius:9px;background:#e5eef7;color:#57728e;font-size:21px;line-height:1;cursor:pointer}
-    .stage-notice-close:hover{background:#d8e6f3}
+    .stage-notice-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#f6bd4e,#e98b22);color:#fff;font-size:23px;box-shadow:0 5px 13px #d88b2d55}
+    .stage-notice-copy{min-width:0;flex:1;position:relative;z-index:1}
+    .stage-notice-kicker{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:1.35px;color:#a56617;margin:1px 0 6px}
+    .stage-notice-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#e99a2b;box-shadow:0 0 0 3px #f8dfb2}
+    .stage-notice-copy strong{display:block;color:#183b59;font-size:17px;line-height:1.4;letter-spacing:-.25px}
+    .stage-notice-copy p{margin:6px 0 0;color:#526b83;font-size:13px;line-height:1.65;font-weight:550}
+    .stage-notice-close{width:31px;height:31px;flex:0 0 31px;border:1px solid #f0d8a8;border-radius:10px;background:#fff8e9;color:#94621f;font-size:22px;line-height:1;cursor:pointer;position:relative;z-index:2}
+    .stage-notice-close:hover{background:#ffe9bd;border-color:#e6bd6c}
     @keyframes stageNoticeIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:650px){.stage-update-notice{gap:10px;padding:15px 13px;border-radius:14px;margin-bottom:14px}.stage-notice-icon{width:34px;height:34px;flex-basis:34px}.stage-notice-copy strong{font-size:13px}.stage-notice-copy p{font-size:11px}.stage-notice-kicker{font-size:8px;letter-spacing:1px}}
     @media(prefers-reduced-motion:reduce){.stage-update-notice{animation:none}}
