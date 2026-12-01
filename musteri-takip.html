@@ -482,7 +482,7 @@
       const safePhotos=photos.filter(p=>p&&typeof p==='object'&&typeof p.url==='string').filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&u.hostname===projectHost}catch{return false}});
       safeViewerPhotos=safePhotos;
       if(!safePhotos.length){gallery.append(node('div','empty-photos','Henüz paylaşılmış üretim fotoğrafı bulunmuyor. Yeni fotoğraflar eklendikçe bu alanda görünecek.'))}
-      else safePhotos.forEach((photo,i)=>{const figure=node('figure','photo'),a=node('a');a.href='#photo-'+i;a.setAttribute('aria-label',(photo.name||'Üretim fotoğrafı')+' görüntüle');a.addEventListener('click',ev=>{ev.preventDefault();openPhoto(i)});const img=node('img');img.src=photo.url;img.alt=photo.name||('Üretim fotoğrafı '+(i+1));img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.removeAttribute('src');img.alt='Fotoğraf bağlantısının süresi dolmuş olabilir';a.style.minHeight='140px';a.style.display='grid';a.style.placeItems='center';a.append(node('span','','Fotoğraf şu anda açılamıyor'))};a.append(img);figure.append(a,node('figcaption','',photo.name||'Üretim fotoğrafı'));gallery.append(figure)});
+      else safePhotos.forEach((photo,i)=>{const figure=node('figure','photo'),a=node('a');a.href='#photo-'+i;a.setAttribute('aria-label','Proje fotoğrafını görüntüle');a.addEventListener('click',ev=>{ev.preventDefault();openPhoto(i)});const img=node('img');img.src=photo.url;img.alt='Proje fotoğrafı';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.removeAttribute('src');img.alt='Fotoğraf bağlantısının süresi dolmuş olabilir';a.style.minHeight='140px';a.style.display='grid';a.style.placeItems='center';a.append(node('span','','Fotoğraf şu anda açılamıyor'))};a.append(img);figure.append(a,node('figcaption','','Proje fotoğrafı'));gallery.append(figure)});
       $('deliveryDocEntry').hidden=state!=='Tamamlandı';
       currentTrackingData=data;
       setupCustomerActions();
@@ -505,7 +505,7 @@
       const photos=Array.isArray(data.photos)?data.photos.filter(validPhoto):[];
       const cover=validPhoto(data.coverPhoto)?data.coverPhoto:(photos[0]||null);
       if(!cover){root.append(node('div','doc-no-photos','Bu proje için henüz kapak fotoğrafı seçilmedi veya paylaşılmış fotoğraf bulunmuyor.'))}
-      else{const img=node('img','doc-cover-photo-image');img.src=cover.url;img.alt=cover.name||'Proje fotoğrafı';img.referrerPolicy='no-referrer';root.append(img)}
+      else{const img=node('img','doc-cover-photo-image');img.src=cover.url;img.alt='Proje fotoğrafı';img.referrerPolicy='no-referrer';root.append(img)}
     }
     $('openDeliveryDoc').addEventListener('click',()=>{
       if(!currentTrackingData)return;
@@ -525,7 +525,7 @@
       document.title=previousTitle;
     });
     let viewerIndex=0,viewerZoom=1,viewerTouchX=0,viewerTouchY=0,safeViewerPhotos=[];
-    function paintViewer(){const p=safeViewerPhotos[viewerIndex];if(!p)return;const img=$('pvImage');img.src=p.url;img.alt=p.name||('Üretim fotoğrafı '+(viewerIndex+1));img.style.setProperty('--pv-zoom',viewerZoom);text('pvCounter',(viewerIndex+1)+' / '+safeViewerPhotos.length);text('pvCaption',p.name||'Üretim fotoğrafı')}
+    function paintViewer(){const p=safeViewerPhotos[viewerIndex];if(!p)return;const img=$('pvImage');img.src=p.url;img.alt='Proje fotoğrafı';img.style.setProperty('--pv-zoom',viewerZoom);text('pvCounter',(viewerIndex+1)+' / '+safeViewerPhotos.length);text('pvCaption','Proje fotoğrafı')}
     function openPhoto(index){if(!safeViewerPhotos.length)return;viewerIndex=(index+safeViewerPhotos.length)%safeViewerPhotos.length;viewerZoom=1;paintViewer();const v=$('photoViewer');v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('pvClose').focus()}
     function closePhoto(){const v=$('photoViewer');v.classList.remove('open');v.setAttribute('aria-hidden','true');$('pvImage').removeAttribute('src');document.body.style.overflow=''}
     function movePhoto(step){if(!safeViewerPhotos.length)return;viewerIndex=(viewerIndex+step+safeViewerPhotos.length)%safeViewerPhotos.length;viewerZoom=1;paintViewer()}
