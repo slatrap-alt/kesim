@@ -322,7 +322,7 @@
     .offer-notice-kicker{font-size:9px;font-weight:850;letter-spacing:1.7px;color:#a7752c}
     .offer-notice h2{margin:5px 0 6px;color:#263d55;font-size:18px;letter-spacing:-.35px}
     .offer-notice p{margin:0;color:#78879a;font-size:12px;line-height:1.8}
-    #financePanel:has(#financeEyebrow) .finance-lock{display:none}
+    #financePanel.is-offer .finance-lock{display:none}
     #financePanel .finance-note{line-height:1.8}
     @media(max-width:650px){.offer-notice{gap:12px;padding:19px 16px;border-radius:16px}.offer-notice-mark{width:36px;height:36px;flex-basis:36px}.offer-notice h2{font-size:16px}.offer-notice p{font-size:11px}}
   </style>
@@ -521,6 +521,7 @@
       const state=['Teklif','Üretimde','Tamamlandı'].includes(data.state)?data.state:'Üretimde';
       const isOffer=state==='Teklif';
       $('offerNotice').hidden=!isOffer;
+      $('financePanel').classList.toggle('is-offer',isOffer);
       $('orderStatusCard').hidden=isOffer;
       $('productionStagesCard').hidden=isOffer;
       $('delivery').hidden=true;
